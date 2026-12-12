@@ -1,0 +1,35 @@
+html {
+    background: #02001c;
+}
+
+body {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 15px;
+    text-align: center;
+    font-family: "Zen Kaku Gothic New", sans-serif;
+    color: white;
+    overflow-wrap: break-word;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+.x-logo {
+    width: 20px;
+    height: auto;
+    margin-right: 3px;
+    -ms-transform: translateY(-1px);
+    transform: translateY(-1px);
+    margin-right: 16px;
+}
+
+.discord-logo {
+    width: 97px;
+    height: auto;
+    margin-right: 3px;
+    -ms-transform: translateY(-4px);
+    transform: translateY(-4px);
+}
