@@ -1,14 +1,8 @@
 (() => {
     "use strict";
 
-    /* ============================================================
-       設定（日付を変えるときは config.js だけ）
-       ============================================================ */
-
     const START = window.ANNIVERSARY_CONFIG.start;
     const MILESTONE_COUNT = window.ANNIVERSARY_CONFIG.milestoneCount;
-
-    /* ============================================================ */
 
     const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
     const DAY_MS = 24 * 60 * 60 * 1000;
@@ -37,7 +31,6 @@
 
     const pad = (value) => String(value).padStart(2, "0");
 
-    // 日本時間の日時を Date に変換（日本時間は夏時間がないので固定オフセットでよい）
     const jstDate = (year, month, day, hour = 0, minute = 0, second = 0) =>
         new Date(Date.UTC(year, month - 1, day, hour - 9, minute, second));
 
@@ -54,7 +47,6 @@
         a.getUTCMonth() === b.getUTCMonth() &&
         a.getUTCDate() === b.getUTCDate();
 
-    // 日本時間の「日付の差」（時間は無視）。12/15 から 12/26 なら 11。
     const daysUntil = (target, now) => {
         const t = toJst(target);
         const n = toJst(now);
@@ -65,16 +57,10 @@
 
     const startDate = jstDate(START.year, START.month, START.day, START.hour, START.minute, START.second);
 
-    // n周年の日時
     const anniversary = (n) =>
         jstDate(START.year + n, START.month, START.day, START.hour, START.minute, START.second);
 
-    /* ============================================================
-       状態の計算
-       ============================================================ */
-
     const getState = (now) => {
-        // まだ開設前
         if (now.getTime() < startDate.getTime()) {
             return {
                 number: 0,
@@ -86,7 +72,6 @@
             };
         }
 
-        // すでに迎えた周年の数
         let completed = 0;
         while (anniversary(completed + 1).getTime() <= now.getTime()) {
             completed += 1;
@@ -105,10 +90,6 @@
             isAnniversaryDay: completed > 0 && isSameJstDay(toJst(anniversary(completed)), toJst(now)),
         };
     };
-
-    /* ============================================================
-       記念日一覧
-       ============================================================ */
 
     let milestoneKey = "";
 
@@ -139,7 +120,6 @@
             const status = document.createElement("span");
             status.className = "status";
             if (isDone) {
-                // 達成した周年は、その記念日から何日経過したかも表示する
                 const elapsed = Math.max(0, -daysUntil(date, now));
                 status.textContent = `${isToday ? "本日 達成" : "達成"} ・ ${elapsed}日経過`;
             } else {
@@ -153,10 +133,6 @@
 
         elements.list.replaceChildren(fragment);
     };
-
-    /* ============================================================
-       描画
-       ============================================================ */
 
     let lastNote = "";
     let lastTitle = "";
@@ -209,7 +185,6 @@
             lastNote = note;
         }
 
-        // 進捗バー（今回の1年がどれくらい進んだか）
         const span = state.target - state.prev;
         const progress = span > 0 ? Math.min(1, Math.max(0, (now - state.prev) / span)) : 0;
         const percent = progress * 100;
@@ -237,7 +212,6 @@
             elements.meta.textContent = meta;
         }
 
-        // 記念日一覧（日付が変わったとき・周年が増えたときだけ作り直す）
         const jstNow = toJst(now);
         const dayKey = `${jstNow.getUTCFullYear()}-${jstNow.getUTCMonth()}-${jstNow.getUTCDate()}-${state.completed}`;
         if (dayKey !== milestoneKey) {
@@ -245,7 +219,6 @@
             buildMilestones(state, now);
         }
 
-        // 記念日当日だけお祝いを表示
         elements.celebration.hidden = !state.isAnniversaryDay;
         if (state.isAnniversaryDay) {
             const celebrationTitle = `Discordサーバー${state.completed}周年おめでとう`;
@@ -259,7 +232,6 @@
             }
         }
 
-        // タブのタイトルにも残り日数を出す
         const title = state.isAnniversaryDay
             ? `Discordサーバー${state.completed}周年おめでとう - りーるのサイト`
             : state.number === 0
@@ -272,10 +244,6 @@
             lastTitle = title;
         }
     };
-
-    /* ============================================================
-       起動
-       ============================================================ */
 
     elements.startedAt.textContent = `${formatDate(startDate, true)} 開始`;
 

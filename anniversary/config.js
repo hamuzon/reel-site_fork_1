@@ -1,6 +1,3 @@
-// サーバーが始まった日時（日本時間）
-// この設定だと 1周年 = 2026年12月26日 (土) 10:26:38 になります。
-// 周年の数・記念日の一覧・進捗バー・トップページのリンクは、すべてこの日時から自動計算されます。
 window.ANNIVERSARY_CONFIG = {
     start: {
         year: 2025,
@@ -10,6 +7,5 @@ window.ANNIVERSARY_CONFIG = {
         minute: 26,
         second: 38,
     },
-    // 一覧に最低限表示する周年の数
     milestoneCount: 5,
 };
